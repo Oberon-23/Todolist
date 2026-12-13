@@ -430,6 +430,7 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||$('#d
   else if(e.key==='/'){e.preventDefault();$('#q').hidden=false;$('#q').focus();render()}
   else if(/^[1-9]$/.test(e.key))go(VIEWS[e.key-1][0])});
 init();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
