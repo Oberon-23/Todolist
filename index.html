@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Feito: tarefas, hábitos e foco</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -72,7 +72,7 @@ dialog::backdrop{background:#0007}dialog label{display:block;font-size:13px;colo
 #bar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mut)}#bar button.on{color:var(--acc);font-weight:500}
 #bar .fab{width:56px;height:56px;border-radius:18px;background:var(--acc);color:var(--onacc);justify-content:center;justify-self:center;margin-top:-24px}#bar .fab svg{width:28px;height:28px}
 .cols,.matrix{grid-template-columns:1fr}
-dialog{margin:0 0 auto;max-width:100%;max-height:85dvh;border-radius:0 0 20px 20px;border-top:0}.dhead{padding-top:max(12px,env(safe-area-inset-top))}}
+dialog{margin:auto;width:calc(100% - 24px);max-height:calc(100dvh - 32px)}}
 </style>
 </head>
 <body>
@@ -306,7 +306,7 @@ function preview(){const p=parse($('#add').value);
   const l=[p.due&&!pick.touched&&fmt(p.due),p.time,p.pri<4&&'prioridade '+PRI[p.pri].toLowerCase(),p.project&&'projeto '+p.project,...p.tags.map(x=>'@'+x),p.recur&&REC[p.recur]].filter(Boolean);
   $('#preview').textContent=l.length?'Entendi: '+l.join(', '):''}
 function compose(due){
-  if(!mode)return;if(due===undefined&&view==='mercado'){$('#mi').focus();return}$('#quick').reset();$('#preview').textContent='';
+  if(!mode)return;$('#quick').reset();$('#preview').textContent='';
   pick={due:due??(view==='hoje'?today():view==='calendario'?sel:''),pri:4};
   $('#cp').value=view.startsWith('p:')?view.slice(2):'';
   $('#pl2').innerHTML=projects().map(p=>`<option value="${esc(p)}">`).join('');
