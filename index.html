@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Feito: tarefas, hábitos e foco</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="claude:search" content="Aplicativo de lista de tarefas em português, com projetos, subtarefas, calendário, quadro Kanban, matriz de Eisenhower, hábitos, timer Pomodoro e estatísticas. Visual limpo, com tema claro e escuro, para celular e computador. Também chamado de to-do list ou gerenciador de tarefas.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
 <style>
@@ -19,7 +22,8 @@ input,select,textarea{background:var(--card);border:1px solid var(--line);border
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
 aside{border-right:1px solid var(--line);background:var(--card);padding:20px 12px;position:sticky;top:0;height:100vh;overflow:auto}
-.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:20px;padding:0 8px 16px}.logo svg{color:var(--acc);width:24px;height:24px;stroke-width:2.4}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:20px;padding:0 8px 16px}.logo img{width:32px;height:32px;border-radius:8px}
+#mlogo{display:none;width:40px;height:40px;border-radius:10px;flex:none}
 .new{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;border-radius:10px;background:var(--acc);color:var(--onacc);font-weight:500;margin-bottom:16px}
 .nav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;height:36px;padding:0 10px;border-radius:8px;color:var(--mut);margin-bottom:2px}
 .nav:hover{background:var(--soft)}.nav span{flex:1;color:var(--ink)}.nav.on{background:var(--accbg);color:var(--acc)}.nav.on span{color:var(--acc);font-weight:500}.nav small{font-size:13px;font-variant-numeric:tabular-nums}
@@ -63,7 +67,7 @@ dialog::backdrop{background:#0007}dialog label{display:block;font-size:13px;colo
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;display:none;gap:16px;align-items:center;z-index:9;width:max-content;max-width:92vw;font-size:14px}
 #toast button{color:inherit;font-weight:600;text-decoration:underline}
 #bar{display:none}
-@media (max-width:760px){.app{display:block}aside{display:none}main{padding-top:20px}
+@media (max-width:760px){#mlogo{display:block}.app{display:block}aside{display:none}main{padding-top:20px}
 #bar{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
 #bar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mut)}#bar button.on{color:var(--acc);font-weight:500}
 #bar .fab{width:56px;height:56px;border-radius:18px;background:var(--acc);color:var(--onacc);justify-content:center;justify-self:center;margin-top:-24px}#bar .fab svg{width:28px;height:28px}
@@ -75,7 +79,7 @@ dialog{margin:0 0 auto;max-width:100%;max-height:85dvh;border-radius:0 0 20px 20
 <div class="app">
 <aside id="side"></aside>
 <main>
-<header><div class="title-wrap"><h1 id="h1">Hoje</h1><div id="sub"></div></div><button class="icon" id="sbtn" aria-label="Buscar"></button></header>
+<header><img id="mlogo" src="logo.png" alt="Feito"><div class="title-wrap"><h1 id="h1">Hoje</h1><div id="sub"></div></div><button class="icon" id="sbtn" aria-label="Buscar"></button></header>
 <input id="q" type="search" placeholder="Buscar tarefas" aria-label="Buscar tarefas" hidden>
 <div id="view"><div class="empty">Carregando suas tarefas</div></div>
 </main>
@@ -272,7 +276,7 @@ function menu(){
 function render(){
   const s=state.meta.settings||{};if(s.theme)document.documentElement.dataset.theme=s.theme;else delete document.documentElement.dataset.theme;
   const o=open(),count={hoje:o.filter(t=>t.due&&t.due<=today()).length,entrada:o.filter(t=>!t.project).length,todas:o.length};
-  $('#side').innerHTML=`<div class="logo">${ic('check')}Feito</div><button class="new" data-a="new">${ic('plus')}Nova tarefa</button>`+menu()+`<div id="status">${saved()}</div>`;
+  $('#side').innerHTML=`<div class="logo"><img src="logo.png" alt="">Feito</div><button class="new" data-a="new">${ic('plus')}Nova tarefa</button>`+menu()+`<div id="status">${saved()}</div>`;
   const main=['hoje','mercado','habitos'];
   $('#bar').innerHTML=[['hoje','sun','Hoje'],['mercado','cart','Mercado'],null,['habitos','repeat','Hábitos'],['mais','more','Mais']].map(x=>x?`<button class="${view===x[0]||(x[0]==='mais'&&!main.includes(view))?'on':''}" data-v="${x[0]}">${ic(x[1])}${x[2]}</button>`:`<button class="fab" data-a="new" aria-label="Nova tarefa">${ic('plus')}</button>`).join('');
   $('#sbtn').innerHTML=ic($('#q').hidden?'search':'x');
